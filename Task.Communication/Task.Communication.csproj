@@ -6,8 +6,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Task.Application\Task.Application.csproj" />
-  </ItemGroup>
-
 </Project>
