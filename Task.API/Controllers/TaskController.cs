@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Task.Application.UseCases.Task.Get;
 using Task.Application.UseCases.Task.Register;
 using Task.Application.UseCases.Task.Update;
 using Task.Communication.Requests;
@@ -31,6 +32,23 @@ public class TaskController : ControllerBase
         var useCase = new UpdateTaskUseCase();
 
         useCase.Execute(id, request);
+
+        return NoContent();
+    }
+
+    [HttpGet]
+    [ProducesResponseType(typeof(ResponseAllTaskJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public IActionResult GetAll()
+    { 
+        var useCase = new GetAllTaskUseCase();
+
+        var response = useCase.Execute();
+
+        if (response.Tasks.Count > 0)
+        {
+            return Ok(response);
+        }
 
         return NoContent();
     }
