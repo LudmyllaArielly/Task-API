@@ -10,4 +10,9 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Task.Application\Task.Application.csproj" />
+    <ProjectReference Include="..\Task.Communication\Task.Communication.csproj" />
+  </ItemGroup>
+
 </Project>

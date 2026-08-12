@@ -1,1 +1,5 @@
-<Solution />
+<Solution>
+  <Project Path="Task.API/Task.API.csproj" />
+  <Project Path="Task.Application/Task.Application.csproj" />
+  <Project Path="Task.Communication/Task.Communication.csproj" />
+</Solution>
