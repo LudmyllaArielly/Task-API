@@ -7,11 +7,12 @@ public class RegisterTaskUseCase
 {
     public ResponseTaskJson Execute(RequestTaskJson request)
     {
-        return new ResponseTaskJson
+        return new ResponseTaskJson()
         {
             Name = request.Name,
             Description = request.Description,
             Priority = request.Priority,
+            IsCompleted = false,
         };
     }
 }

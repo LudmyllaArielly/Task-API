@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Task.Application.UseCases.Task.Get;
+using Task.Application.UseCases.Task.GetById;
 using Task.Application.UseCases.Task.Register;
 using Task.Application.UseCases.Task.Update;
 using Task.Communication.Requests;
@@ -51,5 +52,18 @@ public class TaskController : ControllerBase
         }
 
         return NoContent();
+    }
+
+    [HttpGet]
+    [Route("{id}")]
+    [ProducesResponseType(typeof(ResponseTaskJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorsJson), StatusCodes.Status404NotFound)]
+    public IActionResult Get([FromRoute] int id)
+    {
+        var useCase = new GetTaskByIdUseCase();
+
+        var response = useCase.Execute(id);
+
+        return Ok(response);
     }
 }
