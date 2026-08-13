@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Task.Application.UseCases.Task.Completed;
 using Task.Application.UseCases.Task.Delete;
 using Task.Application.UseCases.Task.Get;
 using Task.Application.UseCases.Task.GetById;
@@ -75,6 +76,19 @@ public class TaskController : ControllerBase
     public IActionResult Delete([FromRoute] int id)
     {
         var useCase = new DeleteTaskUseCase();
+
+        useCase.Execute(id);
+
+        return NoContent();
+    }
+
+    [HttpPut]
+    [Route("complete/{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorsJson), StatusCodes.Status404NotFound)]
+    public IActionResult Completed([FromRoute] int id)
+    {
+        var useCase = new CompletedTaskUseCase();
 
         useCase.Execute(id);
 
