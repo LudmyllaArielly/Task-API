@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Task.Application.UseCases.Task.Delete;
 using Task.Application.UseCases.Task.Get;
 using Task.Application.UseCases.Task.GetById;
 using Task.Application.UseCases.Task.Register;
@@ -65,5 +66,18 @@ public class TaskController : ControllerBase
         var response = useCase.Execute(id);
 
         return Ok(response);
+    }
+
+    [HttpDelete]
+    [Route("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorsJson), StatusCodes.Status404NotFound)]
+    public IActionResult Delete([FromRoute] int id)
+    {
+        var useCase = new DeleteTaskUseCase();
+
+        useCase.Execute(id);
+
+        return NoContent();
     }
 }
